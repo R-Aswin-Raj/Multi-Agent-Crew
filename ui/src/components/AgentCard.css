@@ -1,0 +1,164 @@
+/* ── Agent Card ── */
+
+.agent-card {
+  position: relative;
+  padding: 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-slow);
+  overflow: hidden;
+}
+
+/* Glow overlay on top edge */
+.agent-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--agent-color, var(--text-tertiary));
+  opacity: 0.3;
+  transition: opacity var(--transition-base);
+}
+
+.agent-card.idle {
+  opacity: 0.5;
+}
+
+.agent-card.working {
+  border-color: var(--agent-color, var(--accent-primary));
+  box-shadow: 0 0 30px color-mix(in srgb, var(--agent-color, var(--accent-primary)) 15%, transparent);
+}
+
+.agent-card.working::before {
+  opacity: 1;
+  height: 3px;
+}
+
+.agent-card.done {
+  opacity: 1;
+  border-color: var(--border-medium);
+}
+
+.agent-card.done::before {
+  opacity: 0.6;
+}
+
+/* ── Card Header ── */
+.agent-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.agent-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  background: var(--agent-bg, var(--bg-glass));
+  transition: all var(--transition-base);
+}
+
+.agent-card.working .agent-icon {
+  animation: breathe 2s ease-in-out infinite;
+}
+
+.agent-card-info {
+  flex: 1;
+}
+
+.agent-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.agent-role {
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  margin-top: 1px;
+}
+
+.agent-status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  transition: color var(--transition-base);
+}
+
+.agent-card.working .agent-status-indicator {
+  color: var(--agent-color, var(--accent-primary));
+}
+
+.agent-card.done .agent-status-indicator {
+  color: hsl(150, 70%, 50%);
+}
+
+/* ── Typing dots ── */
+.typing-dots {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+
+.typing-dots span {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--agent-color, var(--accent-primary));
+  animation: typingDot 1.4s ease-in-out infinite;
+}
+
+.typing-dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing-dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* ── Card Body (output area) ── */
+.agent-output {
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  max-height: 200px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  animation: fadeIn 0.4s ease both;
+}
+
+.agent-message {
+  font-size: 0.82rem;
+  color: var(--text-tertiary);
+  font-style: italic;
+  padding: 8px 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .agent-card {
+    padding: 18px;
+  }
+}

@@ -1,0 +1,40 @@
+/* ── App Layout ── */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* ── Section Spacing ── */
+.section-topic {
+  animation: fadeInUp 0.5s var(--transition-base) both;
+  animation-delay: 0.1s;
+}
+
+.section-pipeline {
+  margin-top: 2.5rem;
+  animation: fadeInUp 0.5s var(--transition-base) both;
+  animation-delay: 0.2s;
+}
+
+.section-result {
+  margin-top: 2.5rem;
+  animation: fadeInUp 0.5s var(--transition-base) both;
+  animation-delay: 0.3s;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .app-main {
+    padding: 1.5rem 1rem 3rem;
+  }
+}
