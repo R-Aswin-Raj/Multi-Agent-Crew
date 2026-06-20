@@ -11,6 +11,32 @@ works before reaching for a library. Switchable between local and cloud.
 - Colorized terminal output showing each stage clearly (CLI mode)
 - Runs on local Qwen3 8B or cloud Gemini
 
+---
+
+## 📸 Screenshots
+
+### Landing Page
+> Clean, minimal dark UI with a glassmorphism header and gradient "Run Crew" button — ready for any research topic.
+
+![Landing Page — empty state](ui/docs/images/landing_page.png)
+
+### Topic Entered
+> After typing a topic, the input highlights and the gradient submit button activates.
+
+![Topic entered — ready to run](ui/docs/images/input_filled.png)
+
+### Agents Working
+> The 3-agent pipeline in action — the Researcher is complete, the Writer is processing, and the Reviewer is waiting. Animated connector arrows show data flowing between stages.
+
+![Pipeline running — agents collaborating in real time](ui/docs/images/pipeline_running.png)
+
+### Final Briefing
+> All three agents have finished. The polished briefing appears with a rainbow gradient border and a one-click copy button.
+
+![Result complete — final briefing with copy button](ui/docs/images/result_complete.png)
+
+---
+
 ## Folder Structure
 ```
 Multi Agent Crew/
